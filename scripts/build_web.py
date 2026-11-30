@@ -12,7 +12,13 @@ PAGES = {"42": "15", "43": "12", "44": "14", "45": "8-9", "278": "69", "356": "9
 # Gợi ý cho câu hỏi bị thiếu chữ (phỏng đoán)
 MM = "C.Mác và Ph.Ăngghen"
 HINTS = {
-    **{i: f"…của {MM}?" for i in "4 12 17 63 64 65".split()},
+    # Cùng phần đề nhưng đáp án khác nhau, nên suy phần thiếu theo đáp án (so với câu 18, 21, 22)
+    "4": "…là phát kiến vĩ đại của chủ nghĩa xã hội khoa học?",
+    "12": "…là phát kiến vĩ đại của triết học Mác - Lênin?",
+    "17": "…là phát kiến vĩ đại của kinh tế chính trị Mác - Lênin?",
+    # Giáo trình tr.11: mỗi phát kiến khẳng định tính tất yếu trên một phương diện
+    **{i: f"Học thuyết nào của {MM} khẳng định về phương diện {pd} sự sụp đổ tất yếu của chủ nghĩa tư bản?"
+       for i, pd in (("63", "triết học"), ("64", "kinh tế"), ("65", "chính trị - xã hội"))},
     "26": f"Vai trò của {MM} đối với chủ nghĩa xã hội là gì?",
     "31": f"Vai trò của {MM} đối với tổ chức nào?",
     "59": f"…bước chuyển biến tư tưởng của {MM} là gì?",

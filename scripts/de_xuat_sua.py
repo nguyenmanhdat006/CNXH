@@ -39,7 +39,12 @@ OTHERS = {
 }
 MM = "C.Mác và Ph.Ăngghen"
 HINTS = {
-    **{i: f"...của {MM}? (tr.11)" for i in "4 12 17 63 64 65".split()},
+    "4": "...phát kiến vĩ đại của chủ nghĩa xã hội khoa học? (suy từ đáp án)",
+    "12": "...phát kiến vĩ đại của triết học Mác - Lênin? (suy từ đáp án)",
+    "17": "...phát kiến vĩ đại của kinh tế chính trị Mác - Lênin? (suy từ đáp án)",
+    "63": "...khẳng định về phương diện triết học? (tr.11)",
+    "64": "...khẳng định về phương diện kinh tế? (tr.11)",
+    "65": "...khẳng định về phương diện chính trị - xã hội? (tr.11)",
     "26": f"Vai trò của {MM} đối với chủ nghĩa xã hội là gì? (tr.14)",
     "31": f"Vai trò của {MM} đối với tổ chức nào? (suy từ đáp án)",
     "59": f"...bước chuyển biến tư tưởng của {MM} là... (tr.10)",
