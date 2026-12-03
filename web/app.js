@@ -67,8 +67,11 @@ function questionCard(q, order, { picked, reveal, onPick, label }) {
     h("div", { class: "row between" },
       h("span", { class: "muted" }, `${label ? label + " · " : ""}Câu ${q.id} · Chương ${q.c}`), star),
     h("div", { class: "question" }, q.q),
-    q.cut !== undefined && h("div", { class: "info" },
-      "Đề gốc bị thiếu chữ." + (q.cut ? ` Gợi ý (phỏng đoán): ${q.cut}` : "")),
+    q.fix === "guess" && h("div", { class: "info" },
+      `Đề gốc chỉ còn: “${q.oq}”. Phần còn lại do mình bổ sung theo suy luận (${q.fixwhy}) nên có thể chưa đúng nguyên văn.`),
+    q.fix === "typo" && h("div", { class: "muted" }, `Đã sửa lỗi chép đề (${q.fixwhy})`),
+    q.lost && h("div", { class: "info" },
+      "Đề gốc bị mất phần cuối và không khôi phục được. Hãy dựa vào các lựa chọn để đoán ý hỏi."),
     order.map((k, i) => {
       let cls = "opt";
       if (reveal && k === q.a) cls += " right";
