@@ -165,10 +165,7 @@ function home() {
   show(
     h("h1", {}, "Luyện tập"),
     h("p", { class: "muted" }, `Đã làm ${done}/${questions.length} câu, đang đúng ${right}. Chọn đáp án là biết kết quả ngay.`),
-    wrongNow().length > 0 && h("div", { class: "card row between setup" },
-      h("span", {}, `Bạn đang sai ${wrongNow().length} câu (lần làm gần nhất).`),
-      h("button", { class: "primary", onclick: () => startPractice(shuffle(wrongNow()), "Làm lại câu đang sai") },
-        `Làm lại ${wrongNow().length} câu sai`)),
+    wrongNow().length > 0 && wrongCard(),
     chapterPicker(selected, update),
     h("div", { class: "card row between setup" },
       h("div", { class: "row" }, source, check("random", "Trộn câu", false), check("mix", "Đảo đáp án", false)),
@@ -216,6 +213,24 @@ function practice() {
         : h("button", { class: "primary", onclick: s.next, disabled: last }, "Tiếp →")),
     h("p", { class: "muted keys" }, "Phím tắt: A–D hoặc 1–4 để chọn, ← → hoặc Enter để chuyển câu."),
     h("p", { class: "muted swipe" }, "Vuốt trái hoặc phải để chuyển câu."),
+  );
+}
+
+// Ô "câu đang sai" ở trang chính: làm lại tất cả hoặc theo từng chương
+function wrongCard() {
+  const all = wrongNow();
+  return h("div", { class: "card" },
+    h("div", { class: "row between" },
+      h("span", {}, `Bạn đang sai ${all.length} câu (lần làm gần nhất).`),
+      h("button", { class: "primary", onclick: () => startPractice(shuffle(all), "Làm lại tất cả câu đang sai") },
+        `Làm lại tất cả (${all.length})`)),
+    h("div", { class: "muted", style: "margin:10px 0 6px" }, "Hoặc làm lại theo chương:"),
+    h("div", { class: "row" }, chapters.map(ch => {
+      const list = all.filter(q => q.c === ch.chapter);
+      return list.length > 0 && h("button", {
+        onclick: () => startPractice(shuffle(list), `Làm lại câu sai · Chương ${ch.chapter}. ${ch.title}`),
+      }, `Chương ${ch.chapter}: ${list.length} câu`);
+    })),
   );
 }
 
@@ -344,8 +359,12 @@ function submit() {
       h("div", {}, `Đúng ${right}/${s.list.length} câu.`),
       chapters.map(ch => {
         const list = s.list.filter(q => q.c === ch.chapter);
-        return list.length > 0 && h("div", { class: "muted" },
-          `Chương ${ch.chapter}: ${list.filter(q => s.picks[q.id] === q.a).length}/${list.length}`);
+        const bad = list.filter(q => s.picks[q.id] !== q.a);
+        return list.length > 0 && h("div", { class: "row between muted", style: "margin-top:6px" },
+          h("span", {}, `Chương ${ch.chapter}: ${list.length - bad.length}/${list.length}`),
+          bad.length > 0 && h("button", {
+            onclick: () => startPractice(shuffle(bad), `Làm lại câu sai của bài thi · Chương ${ch.chapter}`),
+          }, `Làm lại ${bad.length} câu`));
       })),
     h("div", { class: "row" },
       missed.length > 0 && h("button", { class: "primary", onclick: () => startPractice(shuffle(missed), "Làm lại câu sai của bài thi") },
