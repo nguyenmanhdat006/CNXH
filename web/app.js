@@ -134,6 +134,15 @@ const SOURCES = {
 };
 let session = null; // phiên luyện tập hoặc thi đang mở
 
+// Mở một lượt luyện tập với danh sách câu cho trước (dùng cho "làm lại câu sai")
+function startPractice(list, title) {
+  session = { type: "practice", list, i: 0, picks: {}, orders: {}, title };
+  if (location.hash && location.hash !== "#") location.hash = ""; // route() sẽ mở practice()
+  else practice();
+  window.scrollTo(0, 0);
+}
+const wrongNow = () => questions.filter(q => store.stats[q.id]?.last === false);
+
 function home() {
   const selected = savedChapters();
   const pool = () => questions.filter(q => selected.has(q.c) && SOURCES[source.value][1](q));
@@ -141,11 +150,7 @@ function home() {
     Object.entries(SOURCES).map(([v, [t]]) => h("option", { value: v }, t)));
   const start = h("button", {
     class: "primary",
-    onclick: () => {
-      const list = store.opts.random ? shuffle(pool()) : pool();
-      session = { type: "practice", list, i: 0, picks: {}, orders: {} };
-      practice();
-    },
+    onclick: () => startPractice(store.opts.random ? shuffle(pool()) : pool()),
   });
   function update() {
     store.opts.chapters = [...selected];
@@ -160,6 +165,10 @@ function home() {
   show(
     h("h1", {}, "Luyện tập"),
     h("p", { class: "muted" }, `Đã làm ${done}/${questions.length} câu, đang đúng ${right}. Chọn đáp án là biết kết quả ngay.`),
+    wrongNow().length > 0 && h("div", { class: "card row between setup" },
+      h("span", {}, `Bạn đang sai ${wrongNow().length} câu (lần làm gần nhất).`),
+      h("button", { class: "primary", onclick: () => startPractice(shuffle(wrongNow()), "Làm lại câu đang sai") },
+        `Làm lại ${wrongNow().length} câu sai`)),
     chapterPicker(selected, update),
     h("div", { class: "card row between setup" },
       h("div", { class: "row" }, source, check("random", "Trộn câu", false), check("mix", "Đảo đáp án", false)),
@@ -192,18 +201,45 @@ function practice() {
   s.next = () => go(s.i + 1);
   s.prev = () => go(s.i - 1);
 
+  const last = s.i === s.list.length - 1;
   show(
+    s.title && h("div", { class: "muted" }, s.title),
     h("div", { class: "row between muted" },
       h("span", {}, `${s.i + 1}/${s.list.length}`),
       h("span", {}, `Đúng ${correct}/${values.length}`)),
     questionCard(q, s.order, { picked, reveal: !!picked, onPick: s.pick }),
     h("div", { class: "row between actions" },
       h("button", { onclick: s.prev, disabled: s.i === 0 }, "← Trước"),
-      h("button", { onclick: () => { session = null; home(); } }, "Kết thúc"),
-      h("button", { class: "primary", onclick: s.next, disabled: s.i === s.list.length - 1 }, "Tiếp →")),
+      h("button", { onclick: summary }, "Kết thúc"),
+      last && picked
+        ? h("button", { class: "primary", onclick: summary }, "Xem kết quả")
+        : h("button", { class: "primary", onclick: s.next, disabled: last }, "Tiếp →")),
     h("p", { class: "muted keys" }, "Phím tắt: A–D hoặc 1–4 để chọn, ← → hoặc Enter để chuyển câu."),
     h("p", { class: "muted swipe" }, "Vuốt trái hoặc phải để chuyển câu."),
   );
+}
+
+// Tổng kết một lượt luyện tập, cho làm lại ngay các câu sai trong lượt
+function summary() {
+  const s = session;
+  session = null;
+  const done = s.list.filter(q => s.picks[q.id]);
+  if (!done.length) return home();
+  const wrong = done.filter(q => s.picks[q.id] !== q.a);
+  show(
+    h("h1", {}, "Kết quả lượt luyện tập"),
+    h("div", { class: "card" },
+      h("div", { class: "score" }, `${done.length - wrong.length}/${done.length}`),
+      h("div", {}, wrong.length ? `Sai ${wrong.length} câu.` : "Bạn trả lời đúng hết các câu đã làm."),
+      done.length < s.list.length && h("div", { class: "muted" }, `Chưa làm ${s.list.length - done.length} câu trong lượt này.`)),
+    h("div", { class: "row" },
+      wrong.length > 0 && h("button", { class: "primary", onclick: () => startPractice(shuffle(wrong), "Làm lại câu sai của lượt vừa rồi") },
+        `Làm lại ${wrong.length} câu sai`),
+      h("button", { onclick: home }, "Về trang chính")),
+    wrong.length > 0 && h("h2", {}, `Câu sai (${wrong.length})`),
+    wrong.map(q => questionCard(q, s.orders[q.id], { picked: s.picks[q.id], reveal: true })),
+  );
+  window.scrollTo(0, 0);
 }
 
 // ---------- Thi thử ----------
@@ -311,7 +347,10 @@ function submit() {
         return list.length > 0 && h("div", { class: "muted" },
           `Chương ${ch.chapter}: ${list.filter(q => s.picks[q.id] === q.a).length}/${list.length}`);
       })),
-    h("button", { class: "primary", onclick: examSetup }, "Thi đề khác"),
+    h("div", { class: "row" },
+      missed.length > 0 && h("button", { class: "primary", onclick: () => startPractice(shuffle(missed), "Làm lại câu sai của bài thi") },
+        `Làm lại ${missed.length} câu sai`),
+      h("button", { onclick: examSetup }, "Thi đề khác")),
     missed.length > 0 && h("h2", {}, `Câu sai hoặc bỏ trống (${missed.length})`),
     missed.map(q => questionCard(q, s.orders[q.id], { picked: s.picks[q.id], reveal: true })),
   );
