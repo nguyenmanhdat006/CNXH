@@ -1,64 +1,250 @@
 {
- "172": ["49", "Mâu thuẫn giữa LLSX xã hội hóa ngày càng cao với QHSX dựa trên chiếm hữu tư nhân TBCN dẫn tới sự thay thế CNTB bằng CSCN."],
- "173": ["48", "Đề bị cụt. Giáo trình: sự phát triển của lực lượng sản xuất (xã hội hóa) là tiền đề vật chất quan trọng nhất cho sự ra đời của CNXH."],
- "174": ["48", "Ở giai đoạn thấp (CNXH), xã hội còn mang dấu vết xã hội cũ, phân phối theo lao động. Các lựa chọn khác thuộc giai đoạn cao."],
- "175": ["51", "Tuyên ngôn dự báo một liên hợp trong đó \"sự phát triển tự do của mỗi người là điều kiện phát triển tự do của tất cả mọi người\"."],
- "176": ["49", "Sự phát triển của lực lượng sản xuất (xã hội hóa) cùng sự trưởng thành của GCCN là tiền đề cho CNXH ra đời."],
- "177": ["52", "CNXH xóa bỏ chế độ tư hữu TBCN, xác lập chế độ công hữu về TLSX chủ yếu."],
- "178": ["52", "Ăngghen: không thể thủ tiêu tư hữu ngay lập tức mà phải cải tạo dần dần. Vì vậy \"có thể thủ tiêu mọi tàn tích CNTB\" là sai."],
- "179": ["57", "Đặc điểm chủ yếu: đan xen nhiều tàn dư của xã hội cũ và những yếu tố mới của CNXH trên mọi phương diện."],
- "180": ["48", "Thời kỳ quá độ nằm trong hình thái kinh tế - xã hội cộng sản chủ nghĩa (giữa CNTB và CNCS)."],
- "181": ["52", "CNXH dựa trên chế độ công hữu về tư liệu sản xuất chủ yếu."],
- "182": ["58", "Về kinh tế, thời kỳ quá độ tồn tại nền kinh tế nhiều thành phần, trong đó có thành phần đối lập."],
- "183": ["58", "Về chính trị, vẫn còn đấu tranh giai cấp giữa giai cấp vô sản đã chiến thắng và giai cấp tư sản đã thất bại."],
- "184": ["59", "Thời kỳ quá độ ở VN còn nhiều hình thức sở hữu, nhiều thành phần kinh tế (tư nhân, tập thể, hỗn hợp...)."],
- "185": ["52", "Cơ sở kinh tế của CNXH là chế độ công hữu về TLSX chủ yếu, khác về bản chất với tư hữu TBCN."],
- "186": ["58", "Về tư tưởng - văn hóa, tồn tại nhiều tư tưởng khác nhau, chủ yếu là tư tưởng vô sản và tư tưởng tư sản."],
- "187": ["58", "Trên phương diện chính trị, thời kỳ quá độ là tiếp tục cuộc đấu tranh giai cấp của GCCN và nhân dân lao động chống giai cấp tư sản."],
- "188": ["48", "Mác (Phê phán cương lĩnh Gôta): \"Thích ứng với thời kỳ ấy là một thời kỳ quá độ chính trị\"."],
- "189": ["47", "CNXH xóa bỏ tư hữu TBCN, không xóa bỏ mọi hình thức sở hữu. Các luận điểm còn lại đều đúng."],
- "190": ["", "Với nước chưa qua công nghiệp hóa TBCN, nhiệm vụ trọng tâm của thời kỳ quá độ là công nghiệp hóa xã hội chủ nghĩa."],
- "191": ["57", "Đặc điểm nổi bật là sự đan xen giữa những yếu tố của xã hội cũ với những nhân tố mới của CNXH."],
- "192": ["48", "Đề bị cụt. Giáo trình dùng cụm \"thời kỳ quá độ ... lên chủ nghĩa cộng sản\", phù hợp với đáp án C."],
- "193": ["60", "Quá độ bỏ qua chế độ TBCN là bỏ qua việc xác lập vị trí thống trị của QHSX và kiến trúc thượng tầng TBCN."],
- "194": ["59", "Việt Nam quá độ lên CNXH bỏ qua chế độ tư bản chủ nghĩa."],
- "195": ["59", "Kinh tế thời kỳ quá độ ở VN tồn tại nhiều hình thức sở hữu, nhiều thành phần kinh tế."],
- "196": ["", "Thời kỳ quá độ ở VN tồn tại kết cấu xã hội - giai cấp đa dạng, phức tạp (xem thêm chương 5, tr.94)."],
- "197": ["", "Đại hội XIII đặt mục tiêu đến năm 2045 Việt Nam trở thành nước phát triển, thu nhập cao."],
- "198": ["52", "CNXH có nền kinh tế phát triển cao dựa trên LLSX hiện đại, tức nền sản xuất đại công nghiệp trình độ cao."],
- "199": ["51", "Giai đoạn thấp phân phối theo lao động (tr.52); giai đoạn cao làm theo năng lực, hưởng theo nhu cầu."],
- "200": ["49", "Mâu thuẫn giữa LLSX tiên tiến với QHSX lỗi thời là nguyên nhân sâu xa của các cuộc cách mạng xã hội."],
- "201": ["47", "CNXH được tiếp cận là phong trào, trào lưu tư tưởng, khoa học về sứ mệnh GCCN và chế độ xã hội. \"Quy luật chung nhất của tự nhiên, xã hội, tư duy\" là đối tượng của triết học."],
- "202": ["48", "\"Phê phán cương lĩnh Gôta\" (1875) là tác phẩm của C.Mác."],
- "203": ["48", "Mác: \"...Thích ứng với thời kỳ ấy là một thời kỳ quá độ chính trị...\"."],
- "204": ["48", "Lênin: giữa CNTB và CNCS có một thời kỳ quá độ nhất định."],
- "205": ["48", "Lênin: nước chưa có CNTB phát triển cao cần thời kỳ quá độ khá lâu dài từ CNTB lên CNXH."],
- "206": ["56", "Có hai loại quá độ: quá độ trực tiếp (từ CNTB phát triển) và quá độ gián tiếp (từ nước chưa qua CNTB phát triển)."],
- "207": ["57", "Lênin: nước lạc hậu có thể tiến tới CNCS không phải trải qua giai đoạn phát triển TBCN."],
- "208": ["49", "Điều kiện ra đời của CNXH là kinh tế (LLSX phát triển) và chính trị - xã hội (GCCN trưởng thành), không phải mong muốn chủ quan."],
- "209": ["50", "Đặc trưng đầu tiên: CNXH giải phóng giai cấp, dân tộc, xã hội, con người, tạo điều kiện để con người phát triển toàn diện."],
- "210": ["51", "Bản chất nhân văn, giải phóng giai cấp, xã hội, con người là sự khác biệt về chất so với các chế độ trước."],
- "211": ["52", "Đặc trưng kinh tế: nền kinh tế phát triển cao dựa trên LLSX hiện đại và chế độ công hữu về TLSX chủ yếu."],
- "212": ["53", "Lênin chỉ rõ nước chưa qua CNTB phải học kinh nghiệm quản lý kinh tế của các nước tư bản phát triển."],
- "213": ["52", "Lênin: phải bắc những chiếc cầu nhỏ vững chắc, đi xuyên qua chủ nghĩa tư bản nhà nước."],
- "214": ["53", "Câu trích của Lênin về việc học tập những cái tốt của nước ngoài để xây dựng CNXH."],
- "215": ["53", "CNXH có nhà nước kiểu mới mang bản chất giai cấp công nhân."],
- "216": ["53", "Lênin: chính quyền vô sản là nhà nước kiểu mới thực hiện dân chủ cho tuyệt đại đa số nhân dân và trấn áp bọn bóc lột."],
- "217": ["54", "Câu nói của Lênin về việc làm giàu trí óc bằng kho tàng tri thức nhân loại."],
- "218": ["14", "V.I.Lênin là người biến CNXH từ lý luận thành hiện thực."],
- "219": ["19", "Độc lập dân tộc gắn liền với CNXH là tư tưởng của Hồ Chí Minh, được Đảng CSVN khẳng định."],
- "220": ["", "\"Chủ nghĩa xã hội hay là chết\" là khẩu hiệu của Fidel Castro (Cuba)."],
- "221": ["57", "Chủ nghĩa cộng sản không phải là một trạng thái cần sáng tạo ra, không phải lý tưởng mà hiện thực phải khuôn theo, mà là phong trào hiện thực."],
- "222": ["58", "Lênin: \"Vậy thì danh từ quá độ có nghĩa là gì?...\""],
- "223": ["57", "Đặc điểm nổi bật: sự đan xen vừa thống nhất vừa đấu tranh giữa yếu tố cũ và nhân tố mới."],
- "224": ["57", "Thực chất của thời kỳ quá độ là thời kỳ cải biến cách mạng từ xã hội tiền TBCN và TBCN sang xã hội XHCN."],
- "225": ["58", "Về kinh tế, thời kỳ quá độ tồn tại nền kinh tế nhiều thành phần."],
- "226": ["58", "\"Tồn tại nhiều tư tưởng khác nhau\" là đặc điểm trên lĩnh vực tư tưởng - văn hóa, không phải chính trị."],
- "227": ["58", "Tiếp tục đấu tranh giữa vô sản đã chiến thắng nhưng chưa toàn thắng với tư sản thất bại nhưng chưa hoàn toàn là đặc điểm về chính trị."],
- "228": ["58", "Trên lĩnh vực tư tưởng - văn hóa, còn tồn tại nhiều tư tưởng khác nhau."],
- "229": ["58", "Xây dựng văn hóa vô sản, tiếp thu giá trị dân tộc và nhân loại là đặc điểm trên phương diện tư tưởng - văn hóa."],
- "230": ["59", "Về xã hội: khác biệt nông thôn - thành thị, lao động trí óc - chân tay, tệ nạn xã hội. \"Nhiều tư tưởng khác nhau\" thuộc tư tưởng - văn hóa."],
- "231": ["", "Chánh cương vắn tắt (1930): làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản."],
- "232": ["59", "Cương lĩnh năm 1930 của Đảng đã chỉ rõ: sau khi hoàn thành cách mạng dân tộc, dân chủ nhân dân sẽ tiến lên CNXH."],
- "233": ["59", "Quá độ bỏ qua TBCN là lựa chọn đúng, phản ánh quy luật khách quan của cách mạng VN và xu thế thời đại."]
+ "172": [
+  "49",
+  "Mâu thuẫn giữa LLSX xã hội hóa ngày càng cao với QHSX dựa trên chiếm hữu tư nhân TBCN dẫn tới sự thay thế CNTB bằng CSCN."
+ ],
+ "173": [
+  "49",
+  "Tiền đề vật chất quan trọng nhất cho sự ra đời của CNXH là sự phát triển của lực lượng sản xuất, mà biểu hiện là trình độ xã hội hóa của nó."
+ ],
+ "174": [
+  "48",
+  "Ở giai đoạn thấp (CNXH), xã hội còn mang dấu vết xã hội cũ, phân phối theo lao động. Các lựa chọn khác thuộc giai đoạn cao."
+ ],
+ "175": [
+  "51",
+  "Tuyên ngôn dự báo một liên hợp trong đó \"sự phát triển tự do của mỗi người là điều kiện phát triển tự do của tất cả mọi người\"."
+ ],
+ "176": [
+  "49",
+  "Sự phát triển của lực lượng sản xuất (xã hội hóa) cùng sự trưởng thành của GCCN là tiền đề cho CNXH ra đời."
+ ],
+ "177": [
+  "52",
+  "CNXH xóa bỏ chế độ tư hữu TBCN, xác lập chế độ công hữu về TLSX chủ yếu."
+ ],
+ "178": [
+  "52",
+  "Ăngghen: không thể thủ tiêu tư hữu ngay lập tức mà phải cải tạo dần dần. Vì vậy \"có thể thủ tiêu mọi tàn tích CNTB\" là sai."
+ ],
+ "179": [
+  "57",
+  "Đặc điểm chủ yếu: đan xen nhiều tàn dư của xã hội cũ và những yếu tố mới của CNXH trên mọi phương diện."
+ ],
+ "180": [
+  "48",
+  "Thời kỳ quá độ nằm trong hình thái kinh tế - xã hội cộng sản chủ nghĩa (giữa CNTB và CNCS)."
+ ],
+ "181": [
+  "52",
+  "CNXH dựa trên chế độ công hữu về tư liệu sản xuất chủ yếu."
+ ],
+ "182": [
+  "58",
+  "Về kinh tế, thời kỳ quá độ tồn tại nền kinh tế nhiều thành phần, trong đó có thành phần đối lập."
+ ],
+ "183": [
+  "58",
+  "Về chính trị, vẫn còn đấu tranh giai cấp giữa giai cấp vô sản đã chiến thắng và giai cấp tư sản đã thất bại."
+ ],
+ "184": [
+  "59",
+  "Thời kỳ quá độ ở VN còn nhiều hình thức sở hữu, nhiều thành phần kinh tế (tư nhân, tập thể, hỗn hợp...)."
+ ],
+ "185": [
+  "52",
+  "Cơ sở kinh tế của CNXH là chế độ công hữu về TLSX chủ yếu, khác về bản chất với tư hữu TBCN."
+ ],
+ "186": [
+  "58",
+  "Về tư tưởng - văn hóa, tồn tại nhiều tư tưởng khác nhau, chủ yếu là tư tưởng vô sản và tư tưởng tư sản."
+ ],
+ "187": [
+  "58",
+  "Trên phương diện chính trị, thời kỳ quá độ là tiếp tục cuộc đấu tranh giai cấp của GCCN và nhân dân lao động chống giai cấp tư sản."
+ ],
+ "188": [
+  "48",
+  "Mác (Phê phán cương lĩnh Gôta): \"Thích ứng với thời kỳ ấy là một thời kỳ quá độ chính trị\"."
+ ],
+ "189": [
+  "47",
+  "CNXH xóa bỏ tư hữu TBCN, không xóa bỏ mọi hình thức sở hữu. Các luận điểm còn lại đều đúng."
+ ],
+ "190": [
+  "",
+  "Với nước chưa qua công nghiệp hóa TBCN, nhiệm vụ trọng tâm của thời kỳ quá độ là công nghiệp hóa xã hội chủ nghĩa."
+ ],
+ "191": [
+  "57",
+  "Đặc điểm nổi bật là sự đan xen giữa những yếu tố của xã hội cũ với những nhân tố mới của CNXH."
+ ],
+ "192": [
+  "48",
+  "Lênin: \"giữa chủ nghĩa tư bản và chủ nghĩa cộng sản, có một thời kỳ quá độ nhất định\". Chỗ trống là \"chủ nghĩa cộng sản\"."
+ ],
+ "193": [
+  "60",
+  "Quá độ bỏ qua chế độ TBCN là bỏ qua việc xác lập vị trí thống trị của QHSX và kiến trúc thượng tầng TBCN."
+ ],
+ "194": [
+  "59",
+  "Việt Nam quá độ lên CNXH bỏ qua chế độ tư bản chủ nghĩa."
+ ],
+ "195": [
+  "59",
+  "Kinh tế thời kỳ quá độ ở VN tồn tại nhiều hình thức sở hữu, nhiều thành phần kinh tế."
+ ],
+ "196": [
+  "",
+  "Thời kỳ quá độ ở VN tồn tại kết cấu xã hội - giai cấp đa dạng, phức tạp (xem thêm chương 5, tr.94)."
+ ],
+ "197": [
+  "",
+  "Đại hội XIII đặt mục tiêu đến năm 2045 Việt Nam trở thành nước phát triển, thu nhập cao."
+ ],
+ "198": [
+  "52",
+  "CNXH có nền kinh tế phát triển cao dựa trên LLSX hiện đại, tức nền sản xuất đại công nghiệp trình độ cao."
+ ],
+ "199": [
+  "51",
+  "Giai đoạn thấp phân phối theo lao động (tr.52); giai đoạn cao làm theo năng lực, hưởng theo nhu cầu."
+ ],
+ "200": [
+  "49",
+  "Mâu thuẫn giữa LLSX tiên tiến với QHSX lỗi thời là nguyên nhân sâu xa của các cuộc cách mạng xã hội."
+ ],
+ "201": [
+  "47",
+  "CNXH được tiếp cận là phong trào, trào lưu tư tưởng, khoa học về sứ mệnh GCCN và chế độ xã hội. \"Quy luật chung nhất của tự nhiên, xã hội, tư duy\" là đối tượng của triết học."
+ ],
+ "202": [
+  "48",
+  "\"Phê phán cương lĩnh Gôta\" (1875) là tác phẩm của C.Mác."
+ ],
+ "203": [
+  "48",
+  "Mác: \"...Thích ứng với thời kỳ ấy là một thời kỳ quá độ chính trị...\"."
+ ],
+ "204": [
+  "48",
+  "Lênin: giữa CNTB và CNCS có một thời kỳ quá độ nhất định."
+ ],
+ "205": [
+  "48",
+  "Lênin: nước chưa có CNTB phát triển cao cần thời kỳ quá độ khá lâu dài từ CNTB lên CNXH."
+ ],
+ "206": [
+  "56",
+  "Có hai loại quá độ: quá độ trực tiếp (từ CNTB phát triển) và quá độ gián tiếp (từ nước chưa qua CNTB phát triển)."
+ ],
+ "207": [
+  "57",
+  "Lênin: nước lạc hậu có thể tiến tới CNCS không phải trải qua giai đoạn phát triển TBCN."
+ ],
+ "208": [
+  "49",
+  "Điều kiện ra đời của CNXH là kinh tế (LLSX phát triển) và chính trị - xã hội (GCCN trưởng thành), không phải mong muốn chủ quan."
+ ],
+ "209": [
+  "50",
+  "Đặc trưng đầu tiên: CNXH giải phóng giai cấp, dân tộc, xã hội, con người, tạo điều kiện để con người phát triển toàn diện."
+ ],
+ "210": [
+  "51",
+  "Bản chất nhân văn, giải phóng giai cấp, xã hội, con người là sự khác biệt về chất so với các chế độ trước."
+ ],
+ "211": [
+  "52",
+  "Đặc trưng kinh tế: nền kinh tế phát triển cao dựa trên LLSX hiện đại và chế độ công hữu về TLSX chủ yếu."
+ ],
+ "212": [
+  "53",
+  "Lênin chỉ rõ nước chưa qua CNTB phải học kinh nghiệm quản lý kinh tế của các nước tư bản phát triển."
+ ],
+ "213": [
+  "52",
+  "Lênin: phải bắc những chiếc cầu nhỏ vững chắc, đi xuyên qua chủ nghĩa tư bản nhà nước."
+ ],
+ "214": [
+  "53",
+  "Câu trích của Lênin về việc học tập những cái tốt của nước ngoài để xây dựng CNXH."
+ ],
+ "215": [
+  "53",
+  "CNXH có nhà nước kiểu mới mang bản chất giai cấp công nhân."
+ ],
+ "216": [
+  "53",
+  "Lênin: chính quyền vô sản là nhà nước kiểu mới thực hiện dân chủ cho tuyệt đại đa số nhân dân và trấn áp bọn bóc lột."
+ ],
+ "217": [
+  "54",
+  "Câu nói của Lênin về việc làm giàu trí óc bằng kho tàng tri thức nhân loại."
+ ],
+ "218": [
+  "14",
+  "V.I.Lênin là người biến CNXH từ lý luận thành hiện thực."
+ ],
+ "219": [
+  "19",
+  "Độc lập dân tộc gắn liền với CNXH là tư tưởng của Hồ Chí Minh, được Đảng CSVN khẳng định."
+ ],
+ "220": [
+  "",
+  "\"Chủ nghĩa xã hội hay là chết\" là khẩu hiệu của Fidel Castro (Cuba)."
+ ],
+ "221": [
+  "57",
+  "Chủ nghĩa cộng sản không phải là một trạng thái cần sáng tạo ra, không phải lý tưởng mà hiện thực phải khuôn theo, mà là phong trào hiện thực."
+ ],
+ "222": [
+  "58",
+  "Lênin: \"Vậy thì danh từ quá độ có nghĩa là gì?...\""
+ ],
+ "223": [
+  "57",
+  "Đặc điểm nổi bật: sự đan xen vừa thống nhất vừa đấu tranh giữa yếu tố cũ và nhân tố mới."
+ ],
+ "224": [
+  "57",
+  "Thực chất của thời kỳ quá độ là thời kỳ cải biến cách mạng từ xã hội tiền TBCN và TBCN sang xã hội XHCN."
+ ],
+ "225": [
+  "58",
+  "Về kinh tế, thời kỳ quá độ tồn tại nền kinh tế nhiều thành phần."
+ ],
+ "226": [
+  "58",
+  "\"Tồn tại nhiều tư tưởng khác nhau\" là đặc điểm trên lĩnh vực tư tưởng - văn hóa, không phải chính trị."
+ ],
+ "227": [
+  "58",
+  "Tiếp tục đấu tranh giữa vô sản đã chiến thắng nhưng chưa toàn thắng với tư sản thất bại nhưng chưa hoàn toàn là đặc điểm về chính trị."
+ ],
+ "228": [
+  "58",
+  "Trên lĩnh vực tư tưởng - văn hóa, còn tồn tại nhiều tư tưởng khác nhau."
+ ],
+ "229": [
+  "58",
+  "Xây dựng văn hóa vô sản, tiếp thu giá trị dân tộc và nhân loại là đặc điểm trên phương diện tư tưởng - văn hóa."
+ ],
+ "230": [
+  "59",
+  "Về xã hội: khác biệt nông thôn - thành thị, lao động trí óc - chân tay, tệ nạn xã hội. \"Nhiều tư tưởng khác nhau\" thuộc tư tưởng - văn hóa."
+ ],
+ "231": [
+  "",
+  "Chánh cương vắn tắt (1930): làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản."
+ ],
+ "232": [
+  "59",
+  "Cương lĩnh năm 1930 của Đảng đã chỉ rõ: sau khi hoàn thành cách mạng dân tộc, dân chủ nhân dân sẽ tiến lên CNXH."
+ ],
+ "233": [
+  "59",
+  "Quá độ bỏ qua TBCN là lựa chọn đúng, phản ánh quy luật khách quan của cách mạng VN và xu thế thời đại."
+ ]
 }

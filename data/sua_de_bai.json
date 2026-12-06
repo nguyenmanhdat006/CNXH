@@ -123,5 +123,15 @@
   "q": "Yếu tố nào dưới đây giữ vai trò quyết định tới việc thúc đẩy tăng trưởng về kinh tế, tăng thu nhập của cá nhân, là cơ sở cho việc củng cố và duy trì bền vững của gia đình ở Việt Nam hiện nay?",
   "why": "Chỉ thêm 'Nam hiện nay?'.",
   "kind": "typo"
+ },
+ "192": {
+  "q": "Điền vào chỗ trống để hoàn thiện luận điểm của V.I.Lênin: \"Về lý luận, không thể nghi ngờ gì được rằng giữa chủ nghĩa tư bản và (...) có một thời kỳ quá độ nhất định\".",
+  "why": "Suy từ các lựa chọn; câu của Lênin trích ở giáo trình tr.48, 56",
+  "kind": "guess"
+ },
+ "173": {
+  "q": "Tiêu chí nào là quan trọng nhất để đánh giá sự chín muồi của tiền đề vật chất cho sự ra đời của chủ nghĩa xã hội?",
+  "why": "Suy từ đáp án; giáo trình tr.48-49",
+  "kind": "guess"
  }
 }

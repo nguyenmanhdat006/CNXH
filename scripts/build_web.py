@@ -10,7 +10,7 @@ UNSURE = {"301", "425", "427", "497"}
 # Căn cứ trong giáo trình 2019 (số trang in)
 PAGES = {"42": "15", "43": "12", "44": "14", "45": "8-9", "278": "69", "356": "92", "391": "109", "465": "108"}
 # Đề gốc mất phần cuối và không suy ra được
-LOST = {"173", "192"}
+LOST = set()
 NOTES = {"553": "Đáp án theo Luật 2007. Luật mới (2022) có hiệu lực từ 1/7/2023.",
          "519": "Đề gốc có hai lựa chọn trùng nhau (A và D).",
          "413": "Giáo trình tr.115 nói tôn giáo đã có từ công xã nguyên thủy nên đáp án B của đề gốc sai. Đáp án D là suy luận vì giáo trình không nói rõ.",
