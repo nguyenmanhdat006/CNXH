@@ -28,10 +28,24 @@ chapters = load("chapters.json")
 stems = load("sua_de_bai.json")       # đề bài đã sửa hoặc bổ sung
 options = load("sua_lua_chon.json")   # lựa chọn bị cụt đã bổ sung
 
+# Chương 6 của giáo trình ghép dân tộc (380-409, 440-497) và tôn giáo (410-439); web tách thành 6A và 6B
+def chapter_key(q):
+    if q["chapter"] != 6:
+        return str(q["chapter"])
+    return "6B" if 410 <= int(q["id"].rstrip("b")) <= 439 else "6A"
+
+
+web_chapters = []
+for ch in chapters:
+    if ch["chapter"] == 6:
+        web_chapters += [{"chapter": "6A", "title": "Vấn đề dân tộc"}, {"chapter": "6B", "title": "Vấn đề tôn giáo"}]
+    else:
+        web_chapters.append({"chapter": str(ch["chapter"]), "title": ch["title"]})
+
 out = []
 for q in questions:
     i = q["id"]
-    item = {"id": i, "c": q["chapter"], "q": q["question"], "o": dict(q["options"]), "a": q["answer"]}
+    item = {"id": i, "c": chapter_key(q), "q": q["question"], "o": dict(q["options"]), "a": q["answer"]}
     assert item["a"] in item["o"], f"Câu {i}: đáp án không hợp lệ (đã chạy ap_dung_sua.py chưa?)"
     if "original_answer" in q:
         item["orig"] = q["original_answer"]
@@ -52,7 +66,7 @@ for q in questions:
         item["note"] = NOTES[i]
     out.append(item)
 
-payload = json.dumps({"chapters": chapters, "questions": out}, ensure_ascii=False, separators=(",", ":"))
+payload = json.dumps({"chapters": web_chapters, "questions": out}, ensure_ascii=False, separators=(",", ":"))
 (ROOT / "web").mkdir(exist_ok=True)
 (ROOT / "web" / "data.js").write_text(f"window.CNXH={payload};\n", encoding="utf-8")
-print("web/data.js:", len(out), "câu,", len(chapters), "chương,", len(stems), "đề đã sửa")
+print("web/data.js:", len(out), "câu,", len(web_chapters), "chương,", len(stems), "đề đã sửa")

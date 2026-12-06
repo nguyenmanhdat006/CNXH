@@ -110,7 +110,10 @@ function chapterPicker(selected, onChange) {
   }));
 }
 function savedChapters() {
-  return new Set(store.opts.chapters ?? chapters.map(c => c.chapter));
+  // Bản cũ lưu số chương (1-7); chỉ giữ các mã còn hợp lệ, nếu không còn gì thì chọn tất cả
+  const valid = new Set(chapters.map(c => c.chapter));
+  const kept = (store.opts.chapters ?? []).map(String).filter(c => valid.has(c));
+  return new Set(kept.length ? kept : valid);
 }
 function check(name, text, fallback) {
   return h("label", {}, h("input", {
@@ -325,7 +328,7 @@ function search() {
     if (reset) limit = 30;
     const term = plain(input.value.trim());
     const found = questions.filter(q =>
-      (!chapter.value || q.c === Number(chapter.value)) &&
+      (!chapter.value || q.c === chapter.value) &&
       (!term || q.id === term || plain([q.q, ...Object.values(q.o)].join(" ")).includes(term)));
     results.replaceChildren(
       h("p", { class: "muted" }, `${found.length} câu`),
