@@ -81,6 +81,8 @@ function questionCard(q, order, { picked, reveal, onPick, label }) {
         h("b", {}, letter(i) + "."), h("span", {}, q.o[k]));
     }),
     reveal && !picked && h("div", { class: "muted" }, `Đáp án đúng: ${shown(q.a)}`),
+    reveal && q.ex && h("div", { class: "explain" },
+      h("b", {}, q.ex[0] ? `Theo giáo trình (tr.${q.ex[0]}): ` : "Ngoài giáo trình 2019: "), q.ex[1]),
     reveal && q.unsure && h("div", { class: "info" },
       "Cần xác nhận: đáp án này đã được sửa nhưng giáo trình không đề cập. Nên hỏi giảng viên."),
     reveal && q.orig && h("div", { class: "muted" },

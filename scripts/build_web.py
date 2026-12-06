@@ -27,6 +27,12 @@ questions = load("questions.json")
 chapters = load("chapters.json")
 stems = load("sua_de_bai.json")       # đề bài đã sửa hoặc bổ sung
 options = load("sua_lua_chon.json")   # lựa chọn bị cụt đã bổ sung
+# Giải thích theo giáo trình: data/giai_thich/c*.json, mỗi câu [trang, lời giải]
+explain = {}
+for f in sorted((DATA / "giai_thich").glob("c*.json")):
+    explain.update({k: v for k, v in load(f"giai_thich/{f.name}").items() if not k.startswith("_")})
+missing = [q["id"] for q in questions if q["id"] not in explain]
+assert not missing, f"Thiếu giải thích: {missing}"
 
 # Chương 6 của giáo trình ghép dân tộc (380-409, 440-497) và tôn giáo (410-439); web tách thành 6A và 6B
 def chapter_key(q):
@@ -60,6 +66,7 @@ for q in questions:
         item["fixwhy"] = stems[i]["why"]
     if i in options:
         item["o"].update(options[i])
+    item["ex"] = explain[i]
     if i in LOST:
         item["lost"] = True
     if i in NOTES:

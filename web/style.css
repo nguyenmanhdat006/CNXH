@@ -93,3 +93,6 @@ button { touch-action: manipulation; }
   .setup > button { width: 100%; min-height: 48px; }
   input[type=search], select { max-width: 100%; }
 }
+
+.explain { border-left: 3px solid var(--ok); background: var(--ok-bg); color: var(--text); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: .95rem; }
+.explain b { color: var(--ok); }
