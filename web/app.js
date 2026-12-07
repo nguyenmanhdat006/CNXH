@@ -13,22 +13,12 @@ const store = load();
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* chế độ riêng tư: bỏ qua */ }
 }
-// Câu trả lời sai phải trả lời đúng đủ REPEAT lần (tính từ lần sai gần nhất) mới coi là đã nhớ
-const REPEAT = 3;
-function need(q) {
-  const s = store.stats[q.id];
-  if (!s) return 0;
-  return s.need ?? (s.last === false ? REPEAT : 0); // dữ liệu cũ chưa có trường need
-}
 function record(q, correct) {
   const s = store.stats[q.id] || { right: 0, wrong: 0 };
-  const before = need(q);
   s[correct ? "right" : "wrong"]++;
   s.last = correct;
-  s.need = correct ? Math.max(0, before - 1) : REPEAT;
   store.stats[q.id] = s;
   save();
-  return { ok: correct, before, after: s.need };
 }
 
 // ---------- Tiện ích ----------
@@ -106,8 +96,8 @@ function questionCard(q, order, { picked, reveal, onPick, label }) {
 function chapterPicker(selected, onChange) {
   return h("div", { class: "card" }, chapters.map(ch => {
     const list = questions.filter(q => q.c === ch.chapter);
-    const wrong = list.filter(q => need(q) > 0).length;
-    const right = list.filter(q => store.stats[q.id]?.last === true && need(q) === 0).length;
+    const right = list.filter(q => store.stats[q.id]?.last === true).length;
+    const wrong = list.filter(q => store.stats[q.id]?.last === false).length;
     return h("label", { class: "chapter" },
       h("input", {
         type: "checkbox", checked: selected.has(ch.chapter),
@@ -138,21 +128,20 @@ function check(name, text, fallback) {
 const SOURCES = {
   all: ["Tất cả câu", () => true],
   new: ["Câu chưa làm", q => !store.stats[q.id]],
-  wrong: ["Câu cần ôn (sai, chưa đúng đủ 3 lần)", q => need(q) > 0],
+  wrong: ["Câu đang sai", q => store.stats[q.id]?.last === false],
   star: ["Câu đã đánh dấu", q => store.stars[q.id]],
   fixed: ["Câu đã sửa đáp án", q => q.orig],
 };
 let session = null; // phiên luyện tập hoặc thi đang mở
 
 // Mở một lượt luyện tập với danh sách câu cho trước (dùng cho "làm lại câu sai")
-// review = true: câu chưa nhớ được đưa lại cuối lượt cho đến khi đúng đủ 3 lần
-function startPractice(list, title, review = false) {
-  session = { type: "practice", list: [...list], i: 0, picks: {}, notes: {}, orders: {}, title, review };
+function startPractice(list, title) {
+  session = { type: "practice", list, i: 0, picks: {}, orders: {}, title };
   if (location.hash && location.hash !== "#") location.hash = ""; // route() sẽ mở practice()
   else practice();
   window.scrollTo(0, 0);
 }
-const wrongNow = () => questions.filter(q => need(q) > 0);
+const wrongNow = () => questions.filter(q => store.stats[q.id]?.last === false);
 
 function home() {
   const selected = savedChapters();
@@ -171,7 +160,7 @@ function home() {
     start.disabled = n === 0;
   }
   const done = Object.keys(store.stats).length;
-  const right = questions.filter(q => store.stats[q.id]?.last === true && need(q) === 0).length;
+  const right = Object.values(store.stats).filter(s => s.last).length;
 
   show(
     h("h1", {}, "Luyện tập"),
@@ -195,17 +184,14 @@ function practice() {
   const s = session;
   const q = s.list[s.i];
   s.orders[q.id] ??= optionOrder(q, store.opts.mix);
-  const picked = s.picks[s.i];
+  const picked = s.picks[q.id];
   const values = Object.entries(s.picks);
-  const correct = values.filter(([i, k]) => s.list[i].a === k).length;
-  const note = s.notes[s.i];
+  const correct = values.filter(([id, k]) => byId.get(id).a === k).length;
   const go = i => { s.i = Math.max(0, Math.min(s.list.length - 1, i)); practice(); window.scrollTo(0, 0); };
   s.pick = k => {
-    if (s.picks[s.i]) return;
-    s.picks[s.i] = k;
-    s.notes[s.i] = record(q, k === q.a);
-    // Lượt ôn: câu chưa nhớ được hỏi lại ở cuối lượt
-    if (s.review && need(q) > 0 && !s.list.slice(s.i + 1).includes(q)) s.list.push(q);
+    if (s.picks[q.id]) return;
+    s.picks[q.id] = k;
+    record(q, k === q.a);
     practice();
   };
   s.order = s.orders[q.id];
@@ -218,11 +204,7 @@ function practice() {
     h("div", { class: "row between muted" },
       h("span", {}, `${s.i + 1}/${s.list.length}`),
       h("span", {}, `Đúng ${correct}/${values.length}`)),
-    questionCard(q, s.order, {
-      picked, reveal: !!picked, onPick: s.pick,
-      label: !picked && need(q) > 0 ? `Cần đúng thêm ${need(q)} lần` : "",
-    }),
-    note && memoLine(note),
+    questionCard(q, s.order, { picked, reveal: !!picked, onPick: s.pick }),
     h("div", { class: "row between actions" },
       h("button", { onclick: s.prev, disabled: s.i === 0 }, "← Trước"),
       h("button", { onclick: summary }, "Kết thúc"),
@@ -234,62 +216,43 @@ function practice() {
   );
 }
 
-// Thông báo sau mỗi câu: còn phải đúng bao nhiêu lần
-function memoLine({ ok, before, after }) {
-  if (!ok) return h("div", { class: "memo bad" }, `Sai. Câu này cần trả lời đúng ${REPEAT} lần nữa mới được coi là đã nhớ.`);
-  if (after > 0) return h("div", { class: "memo" }, `Đúng! Còn ${after} lần đúng nữa để nhớ câu này.`);
-  if (before > 0) return h("div", { class: "memo good" }, `Đã nhớ câu này: trả lời đúng đủ ${REPEAT} lần.`);
-  return null;
-}
-
-// Ô "câu cần ôn" ở trang chính: ôn tất cả hoặc theo từng chương
+// Ô "câu đang sai" ở trang chính: làm lại tất cả hoặc theo từng chương
 function wrongCard() {
   const all = wrongNow();
-  const title = list => `Ôn câu sai · mỗi câu đúng ${REPEAT} lần`;
   return h("div", { class: "card" },
     h("div", { class: "row between" },
-      h("span", {}, `Bạn có ${all.length} câu cần ôn. Mỗi câu sai phải trả lời đúng ${REPEAT} lần mới được coi là đã nhớ.`),
-      h("button", { class: "primary", onclick: () => startPractice(shuffle(all), `${title()} · Tất cả chương`, true) },
-        `Ôn tất cả (${all.length})`)),
-    h("div", { class: "muted", style: "margin:10px 0 6px" }, "Hoặc ôn theo chương:"),
+      h("span", {}, `Bạn đang sai ${all.length} câu (lần làm gần nhất).`),
+      h("button", { class: "primary", onclick: () => startPractice(shuffle(all), "Làm lại tất cả câu đang sai") },
+        `Làm lại tất cả (${all.length})`)),
+    h("div", { class: "muted", style: "margin:10px 0 6px" }, "Hoặc làm lại theo chương:"),
     h("div", { class: "row" }, chapters.map(ch => {
       const list = all.filter(q => q.c === ch.chapter);
       return list.length > 0 && h("button", {
-        onclick: () => startPractice(shuffle(list), `${title()} · Chương ${ch.chapter}. ${ch.title}`, true),
+        onclick: () => startPractice(shuffle(list), `Làm lại câu sai · Chương ${ch.chapter}. ${ch.title}`),
       }, `Chương ${ch.chapter}: ${list.length} câu`);
     })),
   );
 }
 
-// Tổng kết một lượt luyện tập
+// Tổng kết một lượt luyện tập, cho làm lại ngay các câu sai trong lượt
 function summary() {
   const s = session;
   session = null;
-  const done = Object.keys(s.picks).map(Number);
+  const done = s.list.filter(q => s.picks[q.id]);
   if (!done.length) return home();
-  const right = done.filter(i => s.picks[i] === s.list[i].a).length;
-  const unique = [...new Set(s.list)];
-  const missed = unique.filter(q => done.some(i => s.list[i] === q && s.picks[i] !== q.a));
-  const pending = unique.filter(q => need(q) > 0);
-  // Câu đạt đủ 3 lần đúng ngay trong lượt này
-  const remembered = unique.filter(q => need(q) === 0 &&
-    done.some(i => s.list[i] === q && s.notes[i] && s.notes[i].before > 0 && s.notes[i].after === 0));
-  const lastPick = q => s.picks[Math.max(...done.filter(i => s.list[i] === q))];
+  const wrong = done.filter(q => s.picks[q.id] !== q.a);
   show(
     h("h1", {}, "Kết quả lượt luyện tập"),
     h("div", { class: "card" },
-      h("div", { class: "score" }, `${right}/${done.length}`),
-      h("div", {}, missed.length ? `Có ${missed.length} câu từng trả lời sai trong lượt này.` : "Bạn trả lời đúng hết các câu đã làm."),
-      remembered.length > 0 && h("div", { class: "muted" }, `Đã nhớ lại ${remembered.length} câu (đúng đủ ${REPEAT} lần).`),
-      pending.length > 0 && h("div", { class: "muted" }, `Còn ${pending.length} câu chưa đúng đủ ${REPEAT} lần.`)),
+      h("div", { class: "score" }, `${done.length - wrong.length}/${done.length}`),
+      h("div", {}, wrong.length ? `Sai ${wrong.length} câu.` : "Bạn trả lời đúng hết các câu đã làm."),
+      done.length < s.list.length && h("div", { class: "muted" }, `Chưa làm ${s.list.length - done.length} câu trong lượt này.`)),
     h("div", { class: "row" },
-      pending.length > 0 && h("button", {
-        class: "primary",
-        onclick: () => startPractice(shuffle(pending), `Ôn câu sai · mỗi câu đúng ${REPEAT} lần`, true),
-      }, `Ôn tiếp ${pending.length} câu chưa nhớ`),
+      wrong.length > 0 && h("button", { class: "primary", onclick: () => startPractice(shuffle(wrong), "Làm lại câu sai của lượt vừa rồi") },
+        `Làm lại ${wrong.length} câu sai`),
       h("button", { onclick: home }, "Về trang chính")),
-    missed.length > 0 && h("h2", {}, `Câu từng sai (${missed.length})`),
-    missed.map(q => questionCard(q, s.orders[q.id], { picked: lastPick(q), reveal: true })),
+    wrong.length > 0 && h("h2", {}, `Câu sai (${wrong.length})`),
+    wrong.map(q => questionCard(q, s.orders[q.id], { picked: s.picks[q.id], reveal: true })),
   );
   window.scrollTo(0, 0);
 }
@@ -400,11 +363,11 @@ function submit() {
         return list.length > 0 && h("div", { class: "row between muted", style: "margin-top:6px" },
           h("span", {}, `Chương ${ch.chapter}: ${list.length - bad.length}/${list.length}`),
           bad.length > 0 && h("button", {
-            onclick: () => startPractice(shuffle(bad), `Ôn câu sai của bài thi · Chương ${ch.chapter}`, true),
+            onclick: () => startPractice(shuffle(bad), `Làm lại câu sai của bài thi · Chương ${ch.chapter}`),
           }, `Làm lại ${bad.length} câu`));
       })),
     h("div", { class: "row" },
-      missed.length > 0 && h("button", { class: "primary", onclick: () => startPractice(shuffle(missed), "Ôn câu sai của bài thi", true) },
+      missed.length > 0 && h("button", { class: "primary", onclick: () => startPractice(shuffle(missed), "Làm lại câu sai của bài thi") },
         `Làm lại ${missed.length} câu sai`),
       h("button", { onclick: examSetup }, "Thi đề khác")),
     missed.length > 0 && h("h2", {}, `Câu sai hoặc bỏ trống (${missed.length})`),

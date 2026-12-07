@@ -96,7 +96,3 @@ button { touch-action: manipulation; }
 
 .explain { border-left: 3px solid var(--ok); background: var(--ok-bg); color: var(--text); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: .95rem; }
 .explain b { color: var(--ok); }
-
-.memo { border-radius: 8px; padding: 8px 12px; margin: -4px 0 12px; font-size: .95rem; background: var(--warn-bg); color: var(--warn); }
-.memo.bad { background: var(--bad-bg); color: var(--bad); }
-.memo.good { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
