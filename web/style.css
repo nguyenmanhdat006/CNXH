@@ -99,3 +99,6 @@ button { touch-action: manipulation; }
 
 .congrats { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--ok-bg); color: var(--ok); }
 .congrats div { color: var(--text); font-size: .95rem; margin-top: 2px; }
+
+.grid .gright { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.grid .gwrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }

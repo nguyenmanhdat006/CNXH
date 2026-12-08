@@ -313,6 +313,7 @@ function examSetup() {
       session = {
         type: "exam", list, i: 0, picks: {}, key, before: store.history?.[key],
         orders: Object.fromEntries(list.map(q => [q.id, optionOrder(q, store.opts.examMix ?? true)])),
+        reveal: store.opts.examReveal ?? true,
         end: m ? Date.now() + m * 60000 : null,
       };
       exam();
@@ -320,13 +321,14 @@ function examSetup() {
   }, "Bắt đầu thi");
   show(
     h("h1", {}, "Thi thử"),
-    h("p", { class: "muted" }, "Câu hỏi lấy ngẫu nhiên theo tỉ lệ từng chương. Đáp án chỉ hiện sau khi nộp bài."),
+    h("p", { class: "muted" }, "Câu hỏi lấy ngẫu nhiên theo tỉ lệ từng chương. Bỏ chọn \"Hiện đáp án ngay\" nếu muốn thi như thật, chỉ xem đáp án sau khi nộp bài."),
     chapterPicker(selected, () => { store.opts.chapters = [...selected]; save(); start.disabled = !selected.size; }),
     h("div", { class: "card row between setup" },
       h("div", { class: "row" },
         h("label", {}, "Số câu ", count),
         h("label", {}, "Phút (0 = không giới hạn) ", minutes),
-        check("examMix", "Đảo đáp án", true)),
+        check("examMix", "Đảo đáp án", true),
+        check("examReveal", "Hiện đáp án ngay sau mỗi câu", true)),
       start),
   );
   start.disabled = !selected.size;
@@ -343,14 +345,19 @@ function exam() {
   const q = s.list[s.i];
   const go = i => { s.i = Math.max(0, Math.min(s.list.length - 1, i)); exam(); window.scrollTo(0, 0); };
   s.order = s.orders[q.id];
-  s.pick = k => { s.picks[q.id] = k; exam(); };
+  s.pick = k => {
+    if (s.reveal && s.picks[q.id]) return;
+    s.picks[q.id] = k;
+    exam();
+  };
   s.next = () => go(s.i + 1);
   s.prev = () => go(s.i - 1);
   const answered = Object.keys(s.picks).length;
 
   show(
     h("div", { class: "row between sticky" },
-      h("span", {}, `Đã trả lời ${answered}/${s.list.length}`),
+      h("span", {}, `Đã trả lời ${answered}/${s.list.length}` +
+        (s.reveal ? ` · Đúng ${s.list.filter(x => s.picks[x.id] === x.a).length}` : "")),
       s.end && h("b", { id: "clock" }, clock(s.end - Date.now())),
       h("button", {
         class: "primary",
@@ -359,14 +366,16 @@ function exam() {
           if (!left || confirm(`Còn ${left} câu chưa trả lời. Vẫn nộp bài?`)) submit();
         },
       }, "Nộp bài")),
-    questionCard(q, s.order, { picked: s.picks[q.id], reveal: false, onPick: s.pick, label: `${s.i + 1}/${s.list.length}` }),
+    questionCard(q, s.order, {
+      picked: s.picks[q.id], reveal: !!(s.reveal && s.picks[q.id]), onPick: s.pick, label: `${s.i + 1}/${s.list.length}`,
+    }),
     h("div", { class: "row between actions" },
       h("button", { onclick: s.prev, disabled: s.i === 0 }, "← Trước"),
       h("button", { onclick: () => { if (confirm("Hủy bài thi này?")) { session = null; examSetup(); } } }, "Hủy bài"),
       h("button", { onclick: s.next, disabled: s.i === s.list.length - 1 }, "Tiếp →")),
     h("h2", {}, "Danh sách câu"),
     h("div", { class: "grid" }, s.list.map((x, i) => h("button", {
-      class: `${s.picks[x.id] ? "done" : ""} ${i === s.i ? "current" : ""}`,
+      class: `${s.picks[x.id] ? (s.reveal ? (s.picks[x.id] === x.a ? "gright" : "gwrong") : "done") : ""} ${i === s.i ? "current" : ""}`,
       onclick: () => go(i),
     }, String(i + 1)))),
   );
