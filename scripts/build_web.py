@@ -48,6 +48,18 @@ for ch in chapters:
     else:
         web_chapters.append({"chapter": str(ch["chapter"]), "title": ch["title"]})
 
+import re
+
+# Sửa lỗi chép đề (mất dấu) theo cả từ, giữ chữ hoa ở đầu
+SPELL = [(re.compile(r"(?<!\w)" + re.escape(w) + r"(?!\w)", re.I), r) for w, r in load("sua_chinh_ta.json")["cap"]]
+
+
+def spell(text):
+    for rx, right in SPELL:
+        text = rx.sub(lambda m: right[0].upper() + right[1:] if m.group(0)[0].isupper() else right, text)
+    return text
+
+
 out = []
 for q in questions:
     i = q["id"]
@@ -66,6 +78,8 @@ for q in questions:
         item["fixwhy"] = stems[i]["why"]
     if i in options:
         item["o"].update(options[i])
+    item["q"] = spell(item["q"])
+    item["o"] = {k: spell(v) for k, v in item["o"].items()}
     item["ex"] = explain[i]
     if i in LOST:
         item["lost"] = True
