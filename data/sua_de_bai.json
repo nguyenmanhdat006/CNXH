@@ -133,5 +133,10 @@
   "q": "Tiêu chí nào là quan trọng nhất để đánh giá sự chín muồi của tiền đề vật chất cho sự ra đời của chủ nghĩa xã hội?",
   "why": "Suy từ đáp án; giáo trình tr.48-49",
   "kind": "guess"
+ },
+ "277": {
+  "q": "Điền từ ngữ thích hợp vào chỗ trống để hoàn thiện khẳng định sau của Đảng Cộng sản Việt Nam: \"Trong toàn bộ hoạt động của mình, Đảng phải quán triệt tư tưởng (...), xây dựng và phát huy quyền làm chủ của nhân dân lao động\".",
+  "why": "Thêm chỗ trống bị mất, theo giáo trình tr.69",
+  "kind": "typo"
  }
 }
