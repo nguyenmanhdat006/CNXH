@@ -96,3 +96,6 @@ button { touch-action: manipulation; }
 
 .explain { border-left: 3px solid var(--ok); background: var(--ok-bg); color: var(--text); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: .95rem; }
 .explain b { color: var(--ok); }
+
+.congrats { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--ok-bg); color: var(--ok); }
+.congrats div { color: var(--text); font-size: .95rem; margin-top: 2px; }
